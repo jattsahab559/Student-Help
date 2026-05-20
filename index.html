@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Help Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @layer base {
+            body {
+                @apply bg-slate-900 text-slate-100 font-sans transition-colors duration-300;
+            }
+        }
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .screen.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex justify-center items-center p-0 sm:p-4">
+
+    <div class="w-full max-w-md bg-slate-900 min-h-screen sm:min-h-[850px] sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-800 relative flex flex-col">
+        
+        <div id="screen-splash" class="screen active flex-col justify-center items-center flex-1 p-6 text-center bg-gradient-to-b from-slate-900 to-blue-950">
+            <div class="w-24 h-24 bg-blue-600 rounded-2xl flex items-center justify-center text-4xl shadow-lg shadow-blue-500/30 mb-6 animate-bounce">
+                <i class="fas fa-graduation-cap text-white"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">
+                Student Help Hub
+            </h1>
+            <p class="text-slate-400 mt-2 text-sm">Your Ultimate Academic Companion</p>
+            <div class="mt-12 flex space-x-2 justify-center">
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-ping"></div>
+                <div class="w-3 h-3 bg-blue-400 rounded-full animate-ping delay-150"></div>
+                <div class="w-3 h-3 bg-indigo-400 rounded-full animate-ping delay-300"></div>
+            </div>
+        </div>
+
+        <div id="screen-login" class="screen flex-col justify-center flex-1 p-6 bg-slate-900">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-white">Welcome Back</h2>
+                <p class="text-sm text-slate-400 mt-1">Sign in to access your dashboard</p>
+            </div>
+            <form onsubmit="event.preventDefault(); navigateTo('screen-dashboard')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-3 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="email" required placeholder="demo@student.com" value="demo@student.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-3 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="password" required placeholder="••••••••" value="password" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+                </div>
+                <div class="text-right">
+                    <a href="#" onclick="alert('Demo Feature: Password reset instruction sent to email.')" class="text-xs text-blue-400 hover:underline">Forgot Password?</a>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-blue-500/20 active:scale-[0.99]">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Log In
+                </button>
+            </form>
+            <div class="relative flex py-5 items-center">
+                <div class="flex-grow border-t border-slate-800"></div>
+                <span class="flex-shrink mx-4 text-slate-500 text-xs uppercase">Or connect with</span>
+                <div class="flex-grow border-t border-slate-800"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="navigateTo('screen-dashboard')" class="flex items-center justify-center bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl py-2.5 text-sm transition font-medium">
+                    <i class="fab fa-google text-red-500 mr-2"></i> Google
+                </button>
+                <button onclick="navigateTo('screen-dashboard')" class="flex items-center justify-center bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl py-2.5 text-sm transition font-medium">
+                    <i class="fab fa-apple text-white mr-2"></i> Apple
+                </button>
+            </div>
+            <p class="text-center text-sm text-slate-400 mt-8">
+                Don't have an account? <a href="#" onclick="navigateTo('screen-signup')" class="text-blue-400 font-semibold hover:underline">Sign Up</a>
+            </p>
+        </div>
+
+        <div id="screen-signup" class="screen flex-col justify-center flex-1 p-6 bg-slate-900">
+            <div class="mb-6">
+                <button onclick="navigateTo('screen-login')" class="text-slate-400 hover:text-white transition flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Login
+                </button>
+            </div>
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Create Account</h2>
+                <p class="text-sm text-slate-400 mt-1">Join the hub and organize your studies</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Account registered successfully! Please log in.'); navigateTo('screen-login')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Full Name</label>
+                    <input type="text" required placeholder="Student help" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Email Address</label>
+                    <input type="email" required placeholder="alex@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Confirm Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-blue-500 text-sm">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-blue-500/20 mt-2">
+                    <i class="fas fa-user-plus mr-2"></i> Create Account
+                </button>
+            </form>
+        </div>
+
+        <div id="screen-dashboard" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-5 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shadow-inner">
+                        AM
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Student help</h4>
+                        <p class="text-xs text-green-400"><i class="fas fa-circle text-[8px] mr-1"></i> Active Student</p>
+                    </div>
+                </div>
+                <button onclick="navigateTo('screen-settings')" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+            
+            <div class="p-5 flex-1 overflow-y-auto">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-white tracking-wide">Academic Workspace</h3>
+                    <p class="text-xs text-slate-400">Select an ecosystem tool to manage your duties</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="navigateTo('screen-notes')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-sticky-note text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Notes Hub</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Quick study revision archives</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-tasks')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-tasks text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Task Manager</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Track assignments & duties</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-gpa')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-calculator text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">GPA Calculator</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Forecast your grades instantly</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-timetable')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-calendar-alt text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Timetable</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Check daily batch structure</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-tips')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-lightbulb text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Study Tips</span>
+                        <span class="text-[11px] text-slate-500 mt-1">10 core focus frameworks</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-attendance')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-user-check text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Attendance</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Track presence validation</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-about')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-info-circle text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">About App</span>
+                        <span class="text-[11px] text-slate-500 mt-1">Specifications & Version</span>
+                    </button>
+
+                    <button onclick="navigateTo('screen-settings')" class="flex flex-col items-start p-4 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition group text-left">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-sliders-h text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-white">Settings</span>
+                        <span class="text-[11px] text-slate-500 mt-1">System parameters control</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-notes" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-sticky-note mr-2 text-amber-500"></i>Notes Hub</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col overflow-hidden">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mb-4 space-y-2">
+                    <input type="text" id="note-title" placeholder="Note Title (e.g., Physics Lecture)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <textarea id="note-body" placeholder="Write contents down here..." rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                    <button onclick="addNote()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-2 rounded-lg text-xs transition">
+                        <i class="fas fa-plus mr-1"></i> Save Entry Note
+                    </button>
+                </div>
+                <div id="notes-container" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                    </div>
+            </div>
+        </div>
+
+        <div id="screen-tasks" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-tasks mr-2 text-purple-400"></i>Task Manager</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col overflow-hidden">
+                <div class="flex space-x-2 mb-4">
+                    <input type="text" id="task-input" placeholder="Add upcoming task..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <button onclick="addTask()" class="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto space-y-4 pr-1">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span> Pending Tasks
+                        </h4>
+                        <div id="pending-tasks-container" class="space-y-2"></div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span> Completed Tasks
+                        </h4>
+                        <div id="completed-tasks-container" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-gpa" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-calculator mr-2 text-emerald-400"></i>GPA Calculator</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col overflow-y-auto">
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-3 mb-4">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="col-span-1">
+                            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Subject</label>
+                            <input type="text" id="gpa-subject" placeholder="Math" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Credits</label>
+                            <input type="number" id="gpa-credits" placeholder="3" min="1" max="5" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Grade</label>
+                            <select id="gpa-grade" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:outline-none">
+                                <option value="4.0">A (4.0)</option>
+                                <option value="3.7">A- (3.7)</option>
+                                <option value="3.3">B+ (3.3)</option>
+                                <option value="3.0">B (3.0)</option>
+                                <option value="2.7">B- (2.7)</option>
+                                <option value="2.3">C+ (2.3)</option>
+                                <option value="2.0">C (2.0)</option>
+                                <option value="0.0">F (0.0)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="addGPASubject()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-lg text-xs font-bold transition">
+                        <i class="fas fa-plus-circle mr-1"></i> Add Subject Row
+                    </button>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden mb-4">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                                <th class="p-3">Subject</th>
+                                <th class="p-3 text-center">Credits</th>
+                                <th class="p-3 text-center">Grade Point</th>
+                                <th class="p-3 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gpa-table-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-auto bg-gradient-to-r from-emerald-950 to-teal-950 border border-emerald-500/30 p-4 rounded-xl text-center shadow-lg">
+                    <p class="text-xs uppercase font-bold tracking-wider text-emerald-400">Calculated Semester Grade Point Average</p>
+                    <div id="gpa-output-display" class="text-4xl font-extrabold text-white mt-1">3.65</div>
+                    <p class="text-[10px] text-slate-400 mt-1">Based on global active credit weights metric</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-timetable" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-calendar-alt mr-2 text-blue-400"></i>Weekly Timetable</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col overflow-y-auto">
+                <p class="text-[11px] text-slate-400 mb-3 text-center"><i class="fas fa-info-circle mr-1 text-blue-400"></i> Click into text labels to directly edit rows anytime.</p>
+                
+                <div class="space-y-3">
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-blue-900/40 text-blue-400 font-bold text-xs flex items-center justify-center rounded-lg border border-blue-800/50">MON</div>
+                        <div class="flex-1">
+                            <div contenteditable="true" class="text-xs font-bold text-white focus:bg-slate-800 rounded px-1 outline-none">09:00 AM - Physics II (Room 402)</div>
+                            <div contenteditable="true" class="text-[11px] text-slate-400 mt-0.5 focus:bg-slate-800 rounded px-1 outline-none">11:30 AM - Calculus Foundations</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-purple-900/40 text-purple-400 font-bold text-xs flex items-center justify-center rounded-lg border border-purple-800/50">TUE</div>
+                        <div class="flex-1">
+                            <div contenteditable="true" class="text-xs font-bold text-white focus:bg-slate-800 rounded px-1 outline-none">10:00 AM - Computer Architecture</div>
+                            <div contenteditable="true" class="text-[11px] text-slate-400 mt-0.5 focus:bg-slate-800 rounded px-1 outline-none">02:00 PM - Object Oriented Programming Lab</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-emerald-900/40 text-emerald-400 font-bold text-xs flex items-center justify-center rounded-lg border border-emerald-800/50">WED</div>
+                        <div class="flex-1">
+                            <div contenteditable="true" class="text-xs font-bold text-white focus:bg-slate-800 rounded px-1 outline-none">09:00 AM - Data Structures & Algorithms</div>
+                            <div contenteditable="true" class="text-[11px] text-slate-400 mt-0.5 focus:bg-slate-800 rounded px-1 outline-none">01:00 PM - Technical Report Presentation</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-amber-900/40 text-amber-400 font-bold text-xs flex items-center justify-center rounded-lg border border-amber-800/50">THU</div>
+                        <div class="flex-1">
+                            <div contenteditable="true" class="text-xs font-bold text-white focus:bg-slate-800 rounded px-1 outline-none">11:00 AM - Linear Algebra Seminar</div>
+                            <div contenteditable="true" class="text-[11px] text-slate-400 mt-0.5 focus:bg-slate-800 rounded px-1 outline-none">03:30 PM - Discrete Mathematics</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-pink-900/40 text-pink-400 font-bold text-xs flex items-center justify-center rounded-lg border border-pink-800/50">FRI</div>
+                        <div class="flex-1">
+                            <div contenteditable="true" class="text-xs font-bold text-white focus:bg-slate-800 rounded px-1 outline-none">08:30 AM - Creative Design Workshop</div>
+                            <div contenteditable="true" class="text-[11px] text-slate-400 mt-0.5 focus:bg-slate-800 rounded px-1 outline-none">11:00 AM - Assignment Submission Audits</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-tips" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-lightbulb mr-2 text-pink-400"></i>10 Core Study Tips</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col overflow-y-auto space-y-3">
+                
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">1</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Pomodoro Technique</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Study intensely for 25 continuous minutes, followed by a crisp 5-minute cognitive rest interval block.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">2</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Active Recall</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Close textbooks and prompt yourself to reproduce layout arguments from sheer active raw internal memory.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">3</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Spaced Repetition</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Review difficult material structures across progressive intervals (1 day, 3 days, 7 days later) to seal knowledge retention.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">4</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">The Feynman Strategy</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Attempt to explain intricate complex theories into basic everyday plain vernacular words as if teaching a child.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">5</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Digital Distraction Sanitization</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Switch cellular smartphones completely into airplane configuration modes before tackling math problems.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">6</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Structured Cornell Note Taking</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Segment notebook rows explicitly into distinct separate cues, active summary remarks, and primary definition frames.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">7</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Hydration & Mitochondrial Peak</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Dehydration lowers neuro-focus capacities. Drink clean fresh water consistently during heavy programming sessions.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">8</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Interleaving Varied Learning Topics</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Alternate distinct cognitive skills in a single session rather than cramming only one course line for hours.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">9</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Optimize Environmental Illumination</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Ensure your primary desk station utilizes sharp uniform cool desk white light settings to minimize eye fatigue.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-lg bg-pink-500/10 text-pink-400 font-bold text-xs flex items-center justify-center mt-0.5">10</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">The Power of Consistent Sleep</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Neurological synapsis solidifies short term dynamic working memory into permanent storage specifically during deep sleep.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="screen-attendance" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-user-check mr-2 text-cyan-400"></i>Attendance Tracker</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col overflow-y-auto">
+                
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center mb-4">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Average Presence Metric</span>
+                    <div id="attendance-total-pct" class="text-3xl font-black text-cyan-400 mt-1">84.6%</div>
+                    <div class="w-full bg-slate-900 rounded-full h-2 mt-2 border border-slate-800 overflow-hidden">
+                        <div id="attendance-progress-bar" class="bg-cyan-500 h-full transition-all duration-500" style="width: 84.6%;"></div>
+                    </div>
+                </div>
+
+                <div id="attendance-list-container" class="space-y-2.5">
+                    </div>
+            </div>
+        </div>
+
+        <div id="screen-settings" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-sliders-h mr-2 text-rose-400"></i>System Settings</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="space-y-5">
+                    <div class="bg-slate-950 p-4 border border-slate-800 rounded-2xl flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center text-base">AM</div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Student help</h3>
+                            <p class="text-xs text-slate-400">Computer Science Major — Sem-4</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl divide-y divide-slate-800/60 overflow-hidden">
+                        <div class="p-3.5 flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2 text-slate-200">
+                                <i class="fas fa-moon text-slate-400"></i>
+                                <span>Force High Dark Contrast UI Mode</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked disabled class="sr-only peer">
+                                <div class="w-9 h-5 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                            </label>
+                        </div>
+
+                        <div class="p-3.5 flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2 text-slate-200">
+                                <i class="fas fa-bell text-slate-400"></i>
+                                <span>Push Class Alerts</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked onclick="alert('Notification triggers configured.')">
+                                <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 after:border-slate-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+
+                        <div class="p-3.5 flex items-center justify-between text-xs text-slate-400">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-code-branch"></i>
+                                <span>Software Platform Build Version</span>
+                            </div>
+                            <span class="font-mono bg-slate-900 px-2 py-0.5 rounded text-slate-400 text-[11px]">v4.2.0-stable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="navigateTo('screen-login')" class="w-full bg-slate-950 border border-rose-500/30 hover:bg-rose-950/20 text-rose-400 py-3 rounded-xl text-xs font-bold transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Disconnect Active Session Profile
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-about" class="screen flex-col flex-1 bg-slate-900">
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <button onclick="navigateTo('screen-dashboard')" class="text-slate-400 hover:text-white flex items-center text-sm font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase"><i class="fas fa-info-circle mr-2 text-indigo-400"></i>About App</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-4">
+                    <div class="text-center py-4 bg-slate-950 border border-slate-800 rounded-2xl mb-2">
+                        <div class="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center text-2xl text-white shadow-md mx-auto mb-2">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Student Help Hub</h3>
+                        <p class="text-xs text-slate-500">Academic Architecture Matrix Platform</p>
+                    </div>
+
+                    <blockquote class="border-l-4 border-blue-500 bg-slate-950 p-3 rounded-r-xl text-xs text-slate-300 leading-relaxed italic">
+                        “This app helps students manage their academic life including tasks, notes, GPA and attendance in one place.”
+                    </blockquote>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Architectural Modules Stack</h4>
+                        <ul class="space-y-2 text-xs">
+                            <li class="flex items-center space-x-2 text-slate-300"><i class="fas fa-check text-emerald-400 text-[10px]"></i> <span>Reactive HTML5/Tailwind State-Engine Layer</span></li>
+                            <li class="flex items-center space-x-2 text-slate-300"><i class="fas fa-check text-emerald-400 text-[10px]"></i> <span>Local Storage Hardened Persistence Schema</span></li>
+                            <li class="flex items-center space-x-2 text-slate-300"><i class="fas fa-check text-emerald-400 text-[10px]"></i> <span>Interactive Float Calculations Framework</span></li>
+                            <li class="flex items-center space-x-2 text-slate-300"><i class="fas fa-check text-emerald-400 text-[10px]"></i> <span>Inline Content-Editable Layout Vectors</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center text-[10px] text-slate-500 border-t border-slate-800/80 pt-4 mt-6">
+                    Designed for Presentation Delivery Modules &copy; 2026.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- NATIVE STATE ENGINE INITIALIZATION ---
+        const defaultNotes = [
+            { id: 1, title: "Physics Chapter 3", body: "Thermodynamics fundamentals review. Equations focus on internal heat conversion ratios and ideal entropy models." },
+            { id: 2, title: "Programming Assignment", body: "Complete pointer structure operations and ensure heap allocations do not generate core runtime leaks before Friday." },
+            { id: 3, title: "Math Formula Revision", body: "Taylor series expansions require checking derivative bounds at localized center coordinates." }
+        ];
+
+        const defaultTasks = [
+            { id: 1, text: "Complete HTML assignment", completed: false },
+            { id: 2, text: "Study for quiz", completed: false },
+            { id: 3, text: "Submit project report", completed: false },
+            { id: 4, text: "Buy notebook", completed: true },
+            { id: 5, text: "Revise lecture slides", completed: true }
+        ];
+
+        const defaultGPACourses = [
+            { id: 1, subject: "Math Foundation", credits: 4, gradePoint: 4.0 },
+            { id: 2, subject: "Physics Theory", credits: 3, gradePoint: 3.3 },
+            { id: 3, subject: "Intro to Dev", credits: 3, gradePoint: 3.7 }
+        ];
+
+        const defaultAttendance = [
+            { id: 1, name: "Calculus Matrix", attended: 12, total: 14 },
+            { id: 2, name: "Computer Systems", attended: 15, total: 15 },
+            { id: 3, name: "Data Structures", attended: 10, total: 13 },
+            { id: 4, name: "Physics Seminar", attended: 7, total: 10 }
+        ];
+
+        // Hydrate storage or load defaults
+        let notes = JSON.parse(localStorage.getItem('shh_notes')) || defaultNotes;
+        let tasks = JSON.parse(localStorage.getItem('shh_tasks')) || defaultTasks;
+        let gpaCourses = defaultGPACourses; 
+        let attendance = defaultAttendance;
+
+        // --- APP INITIAL ROUTING TRIGGERS ---
+        document.addEventListener("DOMContentLoaded", () => {
+            // Splash auto timer: 3 seconds
+            setTimeout(() => {
+                navigateTo('screen-login');
+            }, 3000);
+
+            // Populate all data tables
+            renderNotes();
+            renderTasks();
+            calculateAndRenderGPA();
+            renderAttendance();
+        });
+
+        // Router handler
+        function navigateTo(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            const target = document.getElementById(screenId);
+            if(target) target.classList.add('active');
+        }
+
+        // --- 5. NOTES BUSINESS ENGINE ---
+        function renderNotes() {
+            const container = document.getElementById('notes-container');
+            container.innerHTML = '';
+            notes.forEach(note => {
+                container.innerHTML += `
+                    <div class="bg-slate-950 p-3.5 border border-slate-800 rounded-xl relative group hover:border-slate-700 transition">
+                        <button onclick="deleteNote(${note.id})" class="absolute top-3 right-3 text-slate-500 hover:text-rose-400 text-xs transition">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <h4 class="text-xs font-bold text-amber-400 pr-5">${note.title}</h4>
+                        <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${note.body}</p>
+                    </div>
+                `;
+            });
+            localStorage.setItem('shh_notes', JSON.stringify(notes));
+        }
+
+        function addNote() {
+            const titleInput = document.getElementById('note-title');
+            const bodyInput = document.getElementById('note-body');
+            if(!titleInput.value.trim() || !bodyInput.value.trim()) {
+                alert('Please fill out both the title and contents fields.');
+                return;
+            }
+            notes.unshift({
+                id: Date.now(),
+                title: titleInput.value.trim(),
+                body: bodyInput.value.trim()
+            });
+            titleInput.value = '';
+            bodyInput.value = '';
+            renderNotes();
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(n => n.id !== id);
+            renderNotes();
+        }
+
+        // --- 6. TASK MANAGER BUSINESS ENGINE ---
+        function renderTasks() {
+            const pendingContainer = document.getElementById('pending-tasks-container');
+            const completedContainer = document.getElementById('completed-tasks-container');
+            pendingContainer.innerHTML = '';
+            completedContainer.innerHTML = '';
+
+            tasks.forEach(task => {
+                const markup = `
+                    <div class="flex items-center justify-between p-3 bg-slate-950 border border-slate-800 rounded-xl hover:border-slate-700 transition">
+                        <div class="flex items-center space-x-3 flex-1 min-w-0">
+                            <button onclick="toggleTask(${task.id})" class="w-4 h-4 rounded-md border ${task.completed ? 'bg-purple-600 border-purple-500 text-white' : 'border-slate-700 text-transparent'} flex items-center justify-center text-[10px] transition shrink-0">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <span class="text-xs truncate ${task.completed ? 'line-through text-slate-500' : 'text-slate-200'}">${task.text}</span>
+                        </div>
+                        <button onclick="deleteTask(${task.id})" class="text-slate-500 hover:text-rose-400 ml-2 transition text-xs">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                if(task.completed) {
+                    completedContainer.innerHTML += markup;
+                } else {
+                    pendingContainer.innerHTML += markup;
+                }
+            });
+            localStorage.setItem('shh_tasks', JSON.stringify(tasks));
+        }
+
+        function addTask() {
+            const input = document.getElementById('task-input');
+            if(!input.value.trim()) return;
+            tasks.unshift({
+                id: Date.now(),
+                text: input.value.trim(),
+                completed: false
+            });
+            input.value = '';
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(t => t.id === id ? {...t, completed: !t.completed} : t);
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        // --- 7. GPA CALCULATOR BUSINESS ENGINE ---
+        function calculateAndRenderGPA() {
+            const tbody = document.getElementById('gpa-table-body');
+            tbody.innerHTML = '';
+            
+            let totalCredits = 0;
+            let totalPoints = 0;
+
+            gpaCourses.forEach(course => {
+                totalCredits += Number(course.credits);
+                totalPoints += (Number(course.credits) * Number(course.gradePoint));
+
+                tbody.innerHTML += `
+                    <tr class="border-b border-slate-800/60 hover:bg-slate-900/40">
+                        <td class="p-3 font-medium text-slate-300">${course.subject}</td>
+                        <td class="p-3 text-center text-slate-400">${course.credits}</td>
+                        <td class="p-3 text-center font-bold text-slate-200">${Number(course.gradePoint).toFixed(1)}</td>
+                        <td class="p-3 text-center">
+                            <button onclick="deleteGPASubject(${course.id})" class="text-slate-500 hover:text-rose-400 text-xs"><i class="fas fa-minus-circle"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            const gpaResult = totalCredits > 0 ? (totalPoints / totalCredits).toFixed(2) : "0.00";
+            document.getElementById('gpa-output-display').innerText = gpaResult;
+        }
+
+        function addGPASubject() {
+            const subjInput = document.getElementById('gpa-subject');
+            const credInput = document.getElementById('gpa-credits');
+            const gradeSelect = document.getElementById('gpa-grade');
+
+            if(!subjInput.value.trim() || !credInput.value) {
+                alert("Please enter both the course label name and valid credit values.");
+                return;
+            }
+
+            gpaCourses.push({
+                id: Date.now(),
+                subject: subjInput.value.trim(),
+                credits: parseInt(credInput.value),
+                gradePoint: parseFloat(gradeSelect.value)
+            });
+
+            subjInput.value = '';
+            credInput.value = '';
+            calculateAndRenderGPA();
+        }
+
+        function deleteGPASubject(id) {
+            gpaCourses = gpaCourses.filter(c => c.id !== id);
+            calculateAndRenderGPA();
+        }
+
+        // --- 10. ATTENDANCE METRIC BUILDER ENGINE ---
+        function renderAttendance() {
+            const container = document.getElementById('attendance-list-container');
+            container.innerHTML = '';
+
+            let totalAttended = 0;
+            let totalClasses = 0;
+
+            attendance.forEach(item => {
+                totalAttended += item.attended;
+                totalClasses += item.total;
+                const pct = item.total > 0 ? ((item.attended / item.total) * 100).toFixed(1) : "0.0";
+                
+                container.innerHTML += `
+                    <div class="bg-slate-950 p-3 border border-slate-800 rounded-xl flex items-center justify-between">
+                        <div class="min-w-0 flex-1 pr-2">
+                            <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Attended: ${item.attended} / Total: ${item.total}</p>
+                        </div>
+                        <div class="flex items-center space-x-3 shrink-0">
+                            <span class="text-xs font-black ${pct >= 75 ? 'text-cyan-400' : 'text-rose-400'}">${pct}%</span>
+                            <div class="flex space-x-1">
+                                <button onclick="incrementAttendance(${item.id}, true)" class="w-7 h-7 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:text-green-400 text-xs flex items-center justify-center transition"><i class="fas fa-plus"></i></button>
+                                <button onclick="incrementAttendance(${item.id}, false)" class="w-7 h-7 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:text-rose-400 text-xs flex items-center justify-center transition"><i class="fas fa-minus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const overallPct = totalClasses > 0 ? ((totalAttended / totalClasses) * 100).toFixed(1) : "0.0";
+            document.getElementById('attendance-total-pct').innerText = `${overallPct}%`;
+            document.getElementById('attendance-progress-bar').style.width = `${overallPct}%`;
+        }
+
+        function incrementAttendance(id, isAttendedIncrement) {
+            attendance = attendance.map(item => {
+                if (item.id === id) {
+                    if (isAttendedIncrement) {
+                        return { ...item, attended: item.attended + 1, total: item.total + 1 };
+                    } else {
+                        // Prevent negative states, just increment total denominator pool instead
+                        return { ...item, total: item.total + 1 };
+                    }
+                }
+                return item;
+            });
+            renderAttendance();
+        }
+    </script>
+</body>
+</html>
